@@ -46,12 +46,16 @@ function createTestDatabase(): PDO
             nombre TEXT NOT NULL,
             codigo TEXT NOT NULL UNIQUE,
             ubicacion TEXT NOT NULL,
-            estado TEXT NOT NULL DEFAULT "pendiente"
+            estado TEXT NOT NULL DEFAULT "pendiente",
+            fecha_inicio TEXT NULL,
+            fecha_fin_estimada TEXT NULL,
+            creado_por INTEGER NULL
         );
         CREATE TABLE usuario_proyectos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             usuario_id INTEGER NOT NULL,
-            proyecto_id INTEGER NOT NULL
+            proyecto_id INTEGER NOT NULL,
+            asignado_por INTEGER NULL
         );
         CREATE TABLE equipos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -140,7 +144,8 @@ assertTrue($resAdminLogin->statusCode === 302 && $resAdminLogin->header('Locatio
 assertTrue($app->handle('GET', '/dashboard', [], [], $pdo)->statusCode === 200, 'Admin accede a /dashboard (200)');
 assertTrue($app->handle('GET', '/admin/usuarios', [], [], $pdo)->statusCode === 200, 'Admin accede a /admin/usuarios (200)');
 assertTrue($app->handle('GET', '/admin/proyectos', [], [], $pdo)->statusCode === 200, 'Admin accede a /admin/proyectos (200)');
-assertTrue($app->handle('POST', '/api/admin/proyectos/estado', [], [], $pdo)->statusCode === 200, 'Admin puede invocar cambio de estado de proyecto (200)');
+$csrfAdminApi = Csrf::token();
+assertTrue($app->handle('POST', '/api/admin/proyectos/estado', ['proyecto_id' => 1, 'estado' => 'activo', '_csrf' => $csrfAdminApi], [], $pdo)->statusCode === 200, 'Admin puede invocar cambio de estado de proyecto (200)');
 
 // Logout
 $csrf = Csrf::token();

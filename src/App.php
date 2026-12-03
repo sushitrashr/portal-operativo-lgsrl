@@ -89,11 +89,15 @@ final class App
             $path === '/api/proyectos' && $httpMethod === 'GET' => $adminController->apiProjects(),
 
             // Rutas exclusivas del rol admin
-            $path === '/admin/usuarios' && $httpMethod === 'GET' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->listUsers(),
-            $path === '/admin/proyectos' && $httpMethod === 'GET' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->listProjects(),
-            $path === '/admin/equipos' && $httpMethod === 'GET' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->listEquipment(),
+            $path === '/admin/usuarios' && $httpMethod === 'GET' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->listUsers($query),
+            $path === '/admin/usuarios' && $httpMethod === 'POST' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->saveUser($post),
+            $path === '/admin/proyectos' && $httpMethod === 'GET' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->listProjects($query),
+            $path === '/admin/proyectos' && $httpMethod === 'POST' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->saveProject($post),
+            $path === '/admin/proyectos/estado' && $httpMethod === 'POST' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->changeProjectState($post),
+            $path === '/admin/equipos' && $httpMethod === 'GET' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->listEquipment($query),
+            $path === '/admin/equipos' && $httpMethod === 'POST' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->saveEquipment($post),
             $path === '/api/admin/usuarios' && $httpMethod === 'GET' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->apiAdminUsers(),
-            $path === '/api/admin/proyectos/estado' && $httpMethod === 'POST' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->apiAdminChangeProjectState(),
+            $path === '/api/admin/proyectos/estado' && $httpMethod === 'POST' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->apiAdminChangeProjectState($post),
 
             // Ruta reservada para reporte diario (bloquea a visualizador)
             $path === '/reportes/nuevo' && $httpMethod === 'GET' => Middleware::requireRole($auth, Roles::fieldReporters(), $path) ?? Response::html(
