@@ -1,0 +1,18 @@
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Bloquear acceso directo a archivos sensibles y carpetas internas
+<FilesMatch "^(\.env|\.env\..*|\.git.*|README\.md|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear acceso HTTP a carpetas internas si DocumentRoot apunta a la raiz del proyecto
+    RewriteRule ^(src|database|storage|docs|\.git)(/|$) - [F,L]
+
+    # Redirigir solicitudes hacia public/ si DocumentRoot no apunta directamente a public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
