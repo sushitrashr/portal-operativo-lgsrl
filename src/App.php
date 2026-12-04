@@ -88,7 +88,8 @@ final class App
         $reportController = new ReportController($auth, $pdo);
 
         return match (true) {
-            $path === '/dashboard' && $httpMethod === 'GET' => $dashboardController->index(),
+            $path === '/dashboard' && $httpMethod === 'GET' => $dashboardController->index($query),
+            $path === '/api/dashboard/analytics' && $httpMethod === 'GET' => $dashboardController->apiAnalytics($query),
             $path === '/api/proyectos' && $httpMethod === 'GET' => $adminController->apiProjects(),
 
             // Rutas exclusivas del rol admin

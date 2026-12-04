@@ -483,3 +483,60 @@ textarea:focus {
 .filter-bar .form-group {
     margin-bottom: 0;
 }
+
+
+.status-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.15rem;
+}
+
+.kpi-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--lg-muted);
+}
+
+.kpi-delta {
+    font-weight: 700;
+}
+
+.delta-up {
+    color: #7CE38B;
+}
+
+.delta-down {
+    color: #FF9C8E;
+}
+
+.delta-flat {
+    color: var(--lg-muted);
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-wrap {
+    width: 100%;
+    height: 260px;
+}
+
+.chart-wrap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}

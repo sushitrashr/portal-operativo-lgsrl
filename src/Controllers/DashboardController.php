@@ -4,40 +4,35 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Analytics\DashboardService;
 use App\Auth\AuthService;
 use App\Auth\Roles;
 use App\Support\Response;
 use PDO;
 
 /**
- * Panel principal operativo autenticado (Etapa 1: resumen de roles y estado de base de datos).
+ * Panel principal operativo y comparativo por día, ciclo (2–3 semanas) y mes.
  */
 final class DashboardController
 {
+    private DashboardService $analytics;
+
     public function __construct(
         private readonly AuthService $auth,
         private readonly PDO $pdo
     ) {
+        $this->analytics = new DashboardService($pdo);
     }
 
-    public function index(): Response
+    /** @param array<string, mixed> $query */
+    public function index(array $query = []): Response
     {
         $user = $this->auth->user();
         if ($user === null) {
             return Response::redirect('/login');
         }
 
-        $stats = [
-            'proyectos_activos' => 0,
-            'proyectos_totales' => 0,
-            'equipos_activos' => 0,
-            'reportes_totales' => 0,
-        ];
-
-        $stats['proyectos_totales'] = (int) $this->pdo->query('SELECT COUNT(*) FROM proyectos')->fetchColumn();
-        $stats['proyectos_activos'] = (int) $this->pdo->query("SELECT COUNT(*) FROM proyectos WHERE estado = 'activo'")->fetchColumn();
-        $stats['equipos_activos'] = (int) $this->pdo->query('SELECT COUNT(*) FROM equipos WHERE activo = 1')->fetchColumn();
-        $stats['reportes_totales'] = (int) $this->pdo->query('SELECT COUNT(*) FROM reportes_produccion')->fetchColumn();
+        $data = $this->analytics->getAnalytics($user, $query);
 
         $html = Response::render('dashboard/index', [
             'title' => 'Dashboard Operativo — Grupo LG SRL',
@@ -45,9 +40,21 @@ final class DashboardController
             'roleLabel' => Roles::label((string) $user['rol']),
             'isAdmin' => $user['rol'] === Roles::ADMIN,
             'canReport' => in_array((string) $user['rol'], Roles::fieldReporters(), true),
-            'stats' => $stats,
+            'analytics' => $data,
         ]);
 
         return Response::html($html, 200);
+    }
+
+    /** @param array<string, mixed> $query */
+    public function apiAnalytics(array $query = []): Response
+    {
+        $user = $this->auth->user();
+        if ($user === null) {
+            return Response::json(['ok' => false, 'error' => 'Sesión requerida'], 401);
+        }
+
+        $data = $this->analytics->getAnalytics($user, $query);
+        return Response::json(['ok' => true, 'data' => $data], 200);
     }
 }

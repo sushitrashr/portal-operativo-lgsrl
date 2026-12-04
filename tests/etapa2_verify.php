@@ -67,7 +67,13 @@ function createEtapa2Db(): PDO
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             proyecto_id INTEGER NOT NULL,
             equipo_id INTEGER NOT NULL,
-            fecha_reporte TEXT NOT NULL
+            fecha_reporte TEXT NOT NULL,
+            ciclo_semana TEXT NULL,
+            horas_operacion REAL NULL,
+            viajes INTEGER NULL,
+            toneladas_abastecidas REAL NULL,
+            porcentaje_humedad REAL NULL,
+            archivo_telemetria_id INTEGER NULL
         );
     ');
 
