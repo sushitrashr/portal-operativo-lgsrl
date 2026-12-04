@@ -44,9 +44,8 @@ ob_start();
             <?php endif; ?>
             <?php if ($canReport): ?>
                 <li>Registro de reportes diarios manuales con carga opcional de telemetría .csv / .xlsx (<a href="/reportes/nuevo">Nuevo Reporte</a>).</li>
-            <?php else: ?>
-                <li>Consulta en modo solo lectura de indicadores operativos y comparativas por día, ciclo y mes.</li>
             <?php endif; ?>
+            <li>Consulta de historial operativo de reportes diarios (<a href="/reportes">Ver Reportes</a>).</li>
         </ul>
     </section>
 </main>

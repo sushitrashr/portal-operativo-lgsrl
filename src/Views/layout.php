@@ -28,8 +28,9 @@ $content = $content ?? '';
 
         <nav class="nav-links" aria-label="Navegación principal">
             <a href="/dashboard">Dashboard</a>
+            <a href="/reportes">Reportes</a>
             <?php if (in_array((string) $user['rol'], Roles::fieldReporters(), true)): ?>
-                <a href="/reportes/nuevo">Reporte Diario</a>
+                <a href="/reportes/nuevo">Nuevo Reporte</a>
             <?php endif; ?>
             <?php if ($user['rol'] === Roles::ADMIN): ?>
                 <a href="/admin/usuarios">Usuarios</a>

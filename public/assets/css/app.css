@@ -437,3 +437,49 @@ textarea:focus {
     color: #FF9C8E;
     border: 1px solid rgba(224, 90, 71, 0.45);
 }
+
+
+.form-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+}
+
+@media (max-width: 780px) {
+    .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.telemetry-box {
+    border: 1px dashed rgba(248, 177, 51, 0.55);
+    background: rgba(61, 51, 42, 0.22);
+}
+
+.extra-fields-list {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.extra-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+@media (max-width: 560px) {
+    .extra-field-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.filter-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+    align-items: end;
+}
+
+.filter-bar .form-group {
+    margin-bottom: 0;
+}

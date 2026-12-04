@@ -11,6 +11,8 @@ $response = $app->handle(
     $_SERVER['REQUEST_METHOD'] ?? 'GET',
     $_SERVER['REQUEST_URI'] ?? '/',
     $_POST,
-    $_GET
+    $_GET,
+    null,
+    $_FILES
 );
 $response->send();

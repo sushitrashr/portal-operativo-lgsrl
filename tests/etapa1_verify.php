@@ -63,6 +63,7 @@ function createTestDatabase(): PDO
             codigo_interno TEXT NOT NULL UNIQUE,
             nombre_modelo TEXT NOT NULL,
             tipo_equipo TEXT NOT NULL,
+            requiere_telemetria INTEGER NOT NULL DEFAULT 0,
             activo INTEGER NOT NULL DEFAULT 1
         );
         CREATE TABLE reportes_produccion (

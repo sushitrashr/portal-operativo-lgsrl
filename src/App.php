@@ -10,6 +10,7 @@ use App\Auth\Roles;
 use App\Controllers\AdminController;
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
+use App\Controllers\ReportController;
 use App\Support\Database;
 use App\Support\Env;
 use App\Support\Response;
@@ -26,8 +27,9 @@ final class App
     /**
      * @param array<string, mixed> $post
      * @param array<string, mixed> $query
+     * @param array<string, mixed> $files
      */
-    public function handle(string $method, string $uriPath, array $post = [], array $query = [], ?PDO $pdoOverride = null): Response
+    public function handle(string $method, string $uriPath, array $post = [], array $query = [], ?PDO $pdoOverride = null, array $files = []): Response
     {
         Env::load();
         date_default_timezone_set(Env::get('APP_TIMEZONE', 'America/Lima') ?: 'America/Lima');
@@ -83,6 +85,7 @@ final class App
 
         $dashboardController = new DashboardController($auth, $pdo);
         $adminController = new AdminController($auth, $pdo);
+        $reportController = new ReportController($auth, $pdo);
 
         return match (true) {
             $path === '/dashboard' && $httpMethod === 'GET' => $dashboardController->index(),
@@ -99,17 +102,13 @@ final class App
             $path === '/api/admin/usuarios' && $httpMethod === 'GET' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->apiAdminUsers(),
             $path === '/api/admin/proyectos/estado' && $httpMethod === 'POST' => Middleware::requireRole($auth, [Roles::ADMIN], $path) ?? $adminController->apiAdminChangeProjectState($post),
 
-            // Ruta reservada para reporte diario (bloquea a visualizador)
-            $path === '/reportes/nuevo' && $httpMethod === 'GET' => Middleware::requireRole($auth, Roles::fieldReporters(), $path) ?? Response::html(
-                Response::render('admin/section_stub', [
-                    'title' => 'Registro Diario — Próxima Etapa',
-                    'user' => $auth->user(),
-                    'heading' => 'Formulario de Reporte Diario',
-                    'description' => 'Permiso operativo verificado (supervisor/operador/admin). En la Etapa 3 se habilitará el formulario manual y cargador opcional CSV/XLSX.',
-                    'items' => [],
-                ]),
-                200
-            ),
+            // Reportes diarios e historial operativo
+            $path === '/reportes' && $httpMethod === 'GET' => $reportController->index($query),
+            $path === '/reportes/ver' && $httpMethod === 'GET' => $reportController->show($query),
+            $path === '/api/reportes' && $httpMethod === 'GET' => $reportController->apiList($query),
+            $path === '/reportes/nuevo' && $httpMethod === 'GET' => Middleware::requireRole($auth, Roles::fieldReporters(), $path) ?? $reportController->createForm(),
+            $path === '/reportes/nuevo' && $httpMethod === 'POST' => Middleware::requireRole($auth, Roles::fieldReporters(), $path) ?? $reportController->store($post, $files),
+            $path === '/api/telemetria/preview' && $httpMethod === 'POST' => Middleware::requireRole($auth, Roles::fieldReporters(), $path) ?? $reportController->previewTelemetry($post, $files),
 
             default => str_starts_with($path, '/api/')
                 ? Response::json(['ok' => false, 'error' => 'Ruta API no encontrada.'], 404)
