@@ -339,9 +339,20 @@ ob_start();
     const periodSelect = document.getElementById('f_periodo');
     const desdeInput = document.getElementById('f_desde');
     const hastaInput = document.getElementById('f_hasta');
+    let prevMode = periodSelect.value;
+
     function syncCustomDates() {
-        const isCustom = periodSelect.value === 'personalizado';
-        const isMonth = periodSelect.value === 'mes';
+        const mode = periodSelect.value;
+        const isCustom = mode === 'personalizado';
+        const isMonth = mode === 'mes';
+
+        if (isMonth && prevMode !== 'mes') {
+            const now = new Date();
+            const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+            desdeInput.value = ym + '-01';
+        }
+        prevMode = mode;
+
         desdeInput.disabled = !isCustom && !isMonth;
         hastaInput.disabled = !isCustom;
     }
