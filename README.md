@@ -86,6 +86,7 @@ powershell -ExecutionPolicy Bypass -File scripts/verify-and-push.ps1 -DryRun
 
 ## Documentación y Despliegue
 
+- **[Documento Completo del Proyecto en PDF](docs/DOCUMENTO-COMPLETO-PROYECTO-LG-SRL.pdf)** *(expediente consolidado listo para descargar o imprimir)*
 - [Auditoría de Requisitos](docs/01-auditoria-requisitos.md)
 - [Modelo Relacional MySQL](docs/02-modelo-relacional.md)
 - [Guía de Despliegue en cPanel](docs/03-despliegue-cpanel.md)
