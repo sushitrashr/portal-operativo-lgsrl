@@ -27,7 +27,12 @@ Sistema web operativo y de producción para control de proyectos, catálogo de e
 ├── docs/
 │   ├── 01-auditoria-requisitos.md   # Especificación base de auditoría
 │   ├── 02-modelo-relacional.md      # Diagrama ER y reglas de integridad
-│   └── 03-despliegue-cpanel.md      # Guía paso a paso para cPanel + phpMyAdmin
+│   ├── 03-despliegue-cpanel.md      # Guía paso a paso para cPanel + phpMyAdmin
+│   ├── 04-acta-proyecto-y-alcance.md # Acta, alcance, WBS y matriz de riesgos
+│   ├── 05-arquitectura-y-seguridad.md # Arquitectura por capas, matriz RBAC y controles
+│   ├── 06-manual-usuario.md         # Manual operativo para admin, supervisor y visualizador
+│   └── 07-qa-mantenimiento-y-respaldos.md # Plan QA, backups y checklist de entrega
+├── CHANGELOG.md              # Registro formal de versiones y hitos
 ├── public/
 │   ├── .htaccess             # Reglas HTTPS, cabeceras de seguridad y front-controller
 │   ├── assets/               # CSS corporativo y gráficos Canvas sin dependencias
@@ -79,6 +84,13 @@ powershell -ExecutionPolicy Bypass -File scripts/verify-and-push.ps1 -DryRun
 
 ---
 
-## Despliegue en cPanel (Subdominio Aislado)
+## Documentación y Despliegue
 
-Consulta la guía completa paso a paso en [docs/03-despliegue-cpanel.md](docs/03-despliegue-cpanel.md).
+- [Auditoría de Requisitos](docs/01-auditoria-requisitos.md)
+- [Modelo Relacional MySQL](docs/02-modelo-relacional.md)
+- [Guía de Despliegue en cPanel](docs/03-despliegue-cpanel.md)
+- [Acta de Constitución, Alcance y Riesgos](docs/04-acta-proyecto-y-alcance.md)
+- [Arquitectura de Software y Seguridad](docs/05-arquitectura-y-seguridad.md)
+- [Manual de Usuario Operativo](docs/06-manual-usuario.md)
+- [Plan QA, Mantenimiento y Respaldos](docs/07-qa-mantenimiento-y-respaldos.md)
+- [Registro de Cambios (CHANGELOG)](CHANGELOG.md)
