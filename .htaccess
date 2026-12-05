@@ -10,7 +10,7 @@ Options -Indexes
     RewriteEngine On
 
     # Bloquear acceso HTTP a carpetas internas si DocumentRoot apunta a la raiz del proyecto
-    RewriteRule ^(src|database|storage|docs|\.git)(/|$) - [F,L]
+    RewriteRule ^(src|database|storage|docs|tests|scripts|\.git)(/|$) - [F,L]
 
     # Redirigir solicitudes hacia public/ si DocumentRoot no apunta directamente a public/
     RewriteCond %{REQUEST_URI} !^/public/
